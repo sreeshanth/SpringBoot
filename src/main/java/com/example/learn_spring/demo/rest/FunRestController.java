@@ -1,13 +1,12 @@
 package com.example.learn_spring.demo.rest;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class FunRestController {
     //expose '/' to return hello World!
-
-
     @GetMapping("/")
     public String helloWorld(){
         return "hello World!";
@@ -22,5 +21,19 @@ public class FunRestController {
     public String getDailyFortune(){
         return "Today is your lucky Day.";
     }
+
+    //inject properties for coach.name and team.name
+    @Value("${coach.name}")
+    private String coachName;
+
+    @Value("${team.name}")
+    private String teamName;
+
+    //expose new endpoint to use above properties
+    @GetMapping("/teamInfo")
+    public String getTeamInfo(){
+        return "Coach Name is " + coachName + " Team name is " + teamName;
+    }
+
 
 }
